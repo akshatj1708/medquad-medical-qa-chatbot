@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Medical Q&A Chatbot</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-hospital-alt"></i>
+                    <h1>Medical Q&A Chatbot</h1>
+                </div>
+                <div class="header-actions">
+                    <div class="init-buttons">
+                        <button id="quickInitBtn" class="btn btn-primary">
+                            <i class="fas fa-bolt"></i>
+                            Quick Start
+                        </button>
+                        <button id="fullInitBtn" class="btn btn-secondary">
+                            <i class="fas fa-download"></i>
+                            Full Dataset
+                        </button>
+                    </div>
+                    <div class="status-indicator" id="statusIndicator">
+                        <span class="status-dot"></span>
+                        <span class="status-text">Not Initialized</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Medical Disclaimer -->
+        <div class="disclaimer">
+            <div class="disclaimer-content">
+                <i class="fas fa-exclamation-triangle"></i>
+                <div>
+                    <strong>Medical Disclaimer:</strong> This chatbot is for educational and informational purposes only. 
+                    It should not be used as a substitute for professional medical advice, diagnosis, or treatment. 
+                    Always consult with qualified healthcare professionals for medical concerns.
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Sidebar -->
+            <aside class="sidebar">
+                <div class="sidebar-section">
+                    <h3><i class="fas fa-cog"></i> Settings</h3>
+                    
+                    <div class="form-group">
+                        <label for="searchMethod">Search Method</label>
+                        <select id="searchMethod" class="form-control">
+                            <option value="hybrid">Hybrid (Recommended)</option>
+                            <option value="semantic">Semantic Search</option>
+                            <option value="tfidf">Keyword Search</option>
+                        </select>
+                        <small class="help-text">Choose how to find relevant answers</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="numResults">Number of Results</label>
+                        <input type="range" id="numResults" min="1" max="10" value="3" class="slider">
+                        <div class="slider-value">3</div>
+                        <small class="help-text">How many answers to show</small>
+                    </div>
+                </div>
+
+                <div class="sidebar-section">
+                    <h3><i class="fas fa-lightbulb"></i> Example Questions</h3>
+                    <div id="exampleQuestions" class="example-questions">
+                        <!-- Examples will be loaded here -->
+                    </div>
+                </div>
+
+                <div class="sidebar-section">
+                    <h3><i class="fas fa-info-circle"></i> About</h3>
+                    <div class="about-content">
+                        <p>This Medical Q&A Chatbot uses the <strong>MedQuAD dataset</strong> to provide answers to medical questions.</p>
+                        <div class="features">
+                            <div class="feature">
+                                <i class="fas fa-search"></i>
+                                <span>Intelligent Search</span>
+                            </div>
+                            <div class="feature">
+                                <i class="fas fa-tags"></i>
+                                <span>Entity Recognition</span>
+                            </div>
+                            <div class="feature">
+                                <i class="fas fa-database"></i>
+                                <span>Medical Knowledge Base</span>
+                            </div>
+                            <div class="feature">
+                                <i class="fas fa-shield-alt"></i>
+                                <span>Source Attribution</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Chat Area -->
+            <section class="chat-area">
+                <div class="chat-header">
+                    <h2><i class="fas fa-comments"></i> Ask a Medical Question</h2>
+                    <div class="chat-stats" id="chatStats">
+                        <span>Ready to help with your medical questions</span>
+                    </div>
+                </div>
+
+                <div class="chat-container" id="chatContainer">
+                    <div class="welcome-message">
+                        <div class="welcome-icon">
+                            <i class="fas fa-user-md"></i>
+                        </div>
+                        <h3>Welcome to the Medical Q&A Assistant</h3>
+                        <p>I'm here to help answer your medical questions using a comprehensive medical knowledge base.</p>
+                        <div class="init-options">
+                            <div class="init-option">
+                                <h4><i class="fas fa-bolt"></i> Quick Start (Recommended)</h4>
+                                <p>Start immediately with sample medical data (~5 seconds)</p>
+                                <button class="btn btn-primary" onclick="window.medicalChatbot.quickInitialize()">
+                                    <i class="fas fa-bolt"></i> Quick Start
+                                </button>
+                            </div>
+                            <div class="init-option">
+                                <h4><i class="fas fa-database"></i> Full Dataset</h4>
+                                <p>Download complete MedQuAD dataset (~2-5 minutes)</p>
+                                <button class="btn btn-secondary" onclick="window.medicalChatbot.fullInitialize()">
+                                    <i class="fas fa-download"></i> Full Dataset
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="input-area">
+                    <div class="input-container">
+                        <textarea 
+                            id="questionInput" 
+                            placeholder="Type your medical question here... (e.g., What are the symptoms of diabetes?)"
+                            rows="3"
+                            disabled
+                        ></textarea>
+                        <button id="askBtn" class="btn btn-primary btn-ask" disabled>
+                            <i class="fas fa-paper-plane"></i>
+                            Ask Question
+                        </button>
+                    </div>
+                    <div class="input-actions">
+                        <button id="clearBtn" class="btn btn-secondary">
+                            <i class="fas fa-trash"></i>
+                            Clear Chat
+                        </button>
+                        <button id="voiceBtn" class="btn btn-secondary">
+                            <i class="fas fa-microphone"></i>
+                            Voice Input
+                        </button>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Loading Modal -->
+        <div id="loadingModal" class="modal">
+            <div class="modal-content">
+                <div class="loading-spinner"></div>
+                <h3 id="loadingTitle">Initializing System</h3>
+                <p id="loadingMessage">Please wait while we set up the medical knowledge base...</p>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>

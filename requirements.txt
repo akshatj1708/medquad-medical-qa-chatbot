@@ -1,0 +1,36 @@
+# Core dependencies with Python 3.13 compatibility
+flask==2.3.3
+flask-cors==4.0.0
+joblib>=1.3.0
+numpy>=1.24.0
+pandas>=2.0.0
+scikit-learn>=1.3.0
+scipy>=1.10.0
+nltk>=3.8.1
+requests>=2.28.0
+beautifulsoup4>=4.12.0
+sentence-transformers>=2.2.2
+
+# FAISS for all platforms
+faiss-cpu>=1.7.4
+
+# For Windows, we'll use pre-built wheels to avoid compilation
+--find-links https://github.com/kyamagu/faiss-wheels/releases/download/v1.7.4/
+
+# XML parsing and utilities
+xmltodict>=0.13.0
+tqdm>=4.66.1  # For progress bars during data processing
+
+# Use a newer version of spaCy that has better Python 3.13 support
+# and doesn't require building from source
+spacy>=3.7.4
+
+# Use a compatible version of the English language model
+https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0.tar.gz#egg=en_core_web_sm>=3.8.0
+
+# Use a pre-built wheel for blis to avoid compilation
+# This is a workaround for Windows systems without C++ build tools
+--find-links https://github.com/explosion/cython-blis/releases/download/v0.7.11/blis-0.7.11-cp313-cp313-win_amd64.whl
+
+# Download the English language model after installing spaCy
+# en-core-web-sm is now installed from the URL above
